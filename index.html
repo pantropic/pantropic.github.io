@@ -169,12 +169,10 @@ li:hover{transform:translateY(-4px) rotate(-3deg)}
 @media (max-width:600px){.sky i{display:none}}
 @media (max-width:900px){.info{padding:28px 22px}h2{font-size:34px}}
 
-#motion{position:fixed;top:auto;left:auto;right:16px;bottom:16px;z-index:60;min-height:58px;padding:0 24px;font:800 17px ui-monospace,Consolas,monospace;background:#ffe14d;color:#14102a;border:4px solid #14102a;outline:2px solid #ffe14d;box-shadow:0 8px 24px #0009;cursor:pointer}
+#motion{position:relative;display:block;top:auto;left:auto;margin:0 auto 26px;z-index:3;min-height:58px;padding:0 24px;font:800 17px ui-monospace,Consolas,monospace;background:#ffe14d;color:#14102a;border:4px solid #14102a;outline:2px solid #ffe14d;box-shadow:0 8px 24px #0009;cursor:pointer}
 #motion[aria-pressed=true]{background:#14102a;color:#ffe14d;border-color:#ffe14d;outline-color:#14102a}
 #motion:hover{translate:0 -3px}
 #motion:focus-visible{outline:4px solid #fff;outline-offset:3px}
-footer{padding-bottom:110px}
-@media (max-width:600px){#motion{left:12px;right:12px;bottom:10px}}
 .note{font-size:13px;opacity:.75}
 .soon{border:2px dashed var(--c);padding:10px 12px;font-size:14px}
 .soon b{display:inline-block;background:var(--c);color:#14102a;padding:1px 7px;margin-right:6px}
@@ -194,6 +192,7 @@ footer{padding-bottom:110px}
       <g class="sun"><rect x="12" y="12" width="16" height="16" fill="#ffb703" /><rect x="18" y="2" width="4" height="6" fill="#ffb703" /><rect x="18" y="32" width="4" height="6" fill="#ffb703" /><rect x="2" y="18" width="6" height="4" fill="#ffb703" /><rect x="32" y="18" width="6" height="4" fill="#ffb703" /></g>
     </svg>
   </button>
+  <button type="button" id="motion"></button>
   <h1 aria-label="The Lazy Tower"><span style="--i:0">T</span><span style="--i:1">H</span><span style="--i:2">E</span><span style="--i:3">&nbsp;</span><span style="--i:4">L</span><span style="--i:5">A</span><span style="--i:6">Z</span><span style="--i:7">Y</span> <em><span style="--i:8">T</span><span style="--i:9">O</span><span style="--i:10">W</span><span style="--i:11">E</span><span style="--i:12">R</span></em></h1>
   <p>I'm AK. I'm too lazy to do anything twice, so every floor here does one chore for me. Ride down and pull the levers.</p>
   <div class="roof"><svg viewBox="0 0 1000 190" shape-rendering="crispEdges" aria-hidden="true">
@@ -290,7 +289,6 @@ footer{padding-bottom:110px}
   </div>
 </section>
 </main>
-<button type="button" id="motion"></button>
 <footer>Built by AK (pantropic). Took the stairs zero times.</footer>
 <script>
 const root=document.documentElement,moving=()=>root.dataset.motion==="on",save=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
