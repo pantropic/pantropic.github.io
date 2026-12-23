@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AK (pantropic) — the lazy tower of small tools</title>
+<meta name="description" content="AK (pantropic) builds small tools: CarryOver for AI chats, Tesamark for documents, BlinkMe for photo privacy, Parcel for Android packages and Cablehop for file transfer.">
+<link rel="canonical" href="https://pantropic.github.io/">
+<meta name="google-site-verification" content="zKCgK2Mhz0ohS5BcB72R3rk6Y6yMLIMYq7mS5ihe5iE">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AK (pantropic) — the lazy tower of small tools">
+<meta property="og:description" content="AK (pantropic) builds small tools: CarryOver for AI chats, Tesamark for documents, BlinkMe for photo privacy, Parcel for Android packages and Cablehop for file transfer.">
+<meta property="og:url" content="https://pantropic.github.io/">
+<meta property="og:image" content="https://pantropic.github.io/avatar.png">
+<meta name="twitter:card" content="summary">
+<link rel="icon" type="image/png" href="avatar.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "AK", "alternateName": "pantropic", "url": "https://pantropic.github.io/", "image": "https://pantropic.github.io/avatar.png", "sameAs": ["https://github.com/pantropic"]}</script>
+<script>try{var m=localStorage.getItem("mode")}catch(e){}var v;try{v=localStorage.getItem("motion")}catch(e){}document.documentElement.dataset.motion=v||(matchMedia("(prefers-reduced-motion: reduce)").matches?"off":"on");document.documentElement.classList.add("js");document.documentElement.dataset.mode=m||"night"</script>
+<style>
+:root{--sky:#101a44;--far:#1d2254;--lamp:#ffe14d;--wall:#3b2a5c;--stripe:#41306a;--floor:#8a5a3b;--beam:#2a1d42;--paper:#14102a;--text:#fff;--soft:#cfc8ee;--brick:#241d47}
+[data-mode=day]{--sky:#8fd4ff;--far:#b9e2f7;--lamp:#fff;--wall:#bfe3f5;--stripe:#cfebf9;--beam:#6f93ad;--paper:#fff3d6;--text:#14102a;--soft:#453f63;--brick:#f4d58d}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--sky);color:var(--text);font:16px/1.6 ui-monospace,SFMono-Regular,Consolas,Menlo,monospace;transition:background .5s,color .5s}
+svg{display:block;width:100%;height:auto;font-family:inherit}
+a{color:inherit}
+:focus-visible{outline:4px solid #ff5a1f;outline-offset:3px}
+header{position:relative;text-align:center;padding:72px 20px 0;overflow:hidden}
+h1{font-size:clamp(38px,8vw,88px);line-height:1.02;letter-spacing:-.02em}
+h1 em{font-style:normal;display:block;color:#ff5a1f}
+header p{margin:18px auto 0;max-width:46ch;color:var(--soft)}
+.orb{position:absolute;top:18px;right:18px;width:64px;height:64px;border:0;background:none;cursor:pointer}
+.orb .sun{display:none}[data-mode=day] .orb .sun{display:block}[data-mode=day] .orb .moon{display:none}
+.orb small{display:block;font:11px ui-monospace,Consolas,monospace;color:var(--soft)}
+.roof{margin:24px auto 0;max-width:940px}
+.tower{max-width:940px;margin:0 auto;border-inline:14px solid var(--beam);background:var(--paper)}
+.floor{display:grid;grid-template-columns:1fr 1fr;border-bottom:18px solid var(--floor);min-height:400px;scroll-margin-top:0}
+.room{position:relative;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:12px;padding:56px 24px 22px;background:repeating-linear-gradient(90deg,var(--wall) 0 40px,var(--stripe) 40px 64px)}
+.floor:nth-child(even) .room{order:2}
+.plate{position:absolute;top:16px;left:16px;background:#14102a;color:var(--c);border:3px solid var(--c);padding:2px 10px;font-weight:700;font-size:13px}
+.machine{width:100%;max-width:360px}
+.lever{font:700 15px ui-monospace,Consolas,monospace;background:var(--c);color:#14102a;border:0;border-bottom:5px solid #14102a;padding:10px 18px;cursor:pointer}
+.lever:active{transform:translateY(3px);border-bottom-width:2px}
+.info{padding:44px 34px;align-self:center}
+.nick{display:inline-block;border-bottom:4px solid var(--c);font-size:13px;text-transform:uppercase;letter-spacing:.12em}
+h2{font-size:42px;line-height:1.2;margin:8px 0 10px}
+.info p{color:var(--soft)}
+ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+li{border:2px solid var(--soft);padding:0 8px;font-size:13px}
+.links{display:flex;flex-wrap:wrap;gap:10px}
+.btn{background:var(--c);color:#14102a;border:3px solid var(--c);padding:7px 16px;font-weight:700;text-decoration:none}
+.btn.ghost{background:none;color:var(--text)}
+.lobby{display:grid;grid-template-columns:1fr 1fr;align-items:end;gap:24px;padding:48px 34px 34px;background:var(--brick)}
+.poke{background:none;border:0;cursor:pointer;max-width:320px;width:100%;justify-self:center}
+#say{min-height:1.6em;text-align:center;font-weight:700}
+.lobby a{font-weight:700;font-size:18px;word-break:break-all}
+footer{text-align:center;padding:28px 16px 48px;color:var(--soft);font-size:13px}
+.lift{position:fixed;left:16px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:6px;background:#14102a;padding:8px;border:3px solid #9aa0b5}
+.lift a{width:34px;height:34px;display:grid;place-items:center;color:#cfc8ee;text-decoration:none;font-weight:700}
+.lift a.on{background:#ffe14d;color:#14102a}
+@media (max-width:1100px){.lift{display:none}}
+@media (max-width:600px){.floor,.lobby{grid-template-columns:1fr}.floor .room{order:0}.tower{border-inline-width:6px}.info{padding:28px 20px}header{padding-top:100px}}
+.machine g{transition:transform .7s cubic-bezier(.5,0,.3,1.3),opacity .5s;transition-delay:var(--d,0s)}
+.run .msg{transform:translateX(176px)}
+.run .ram{transform:translateY(96px)}
+.stack{transform-origin:160px 190px}.run .stack{transform:scaleY(.22)}
+.chip{opacity:0}.run .chip{opacity:1;transition-delay:.6s}
+.run .leak{transform:translateX(150px);opacity:0}
+.beam{opacity:0}.run .beam{opacity:1;transform:translateY(134px);transition:transform 1.1s linear,opacity .2s}
+.machine .pop{opacity:0}.run .pop{transform:translateY(-84px)}.room.run .machine .pop{opacity:1}
+.run .lid{transform:translateY(-12px) translateX(-96px)}
+.run .file{transform:translate(-188px,22px)}
+.zz{animation:z 2.4s ease-in-out infinite;animation-delay:var(--d)}
+@keyframes z{0%,100%{opacity:.15}50%{opacity:1}}
+
+[data-motion=off] *,[data-motion=off] *::before,[data-motion=off] *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+[data-motion=off] .reveal{opacity:1!important;transform:none!important}
+#motion{position:absolute;top:22px;left:18px;font:700 12px ui-monospace,Consolas,monospace;background:none;color:var(--text);border:2px solid var(--soft);padding:6px 10px;cursor:pointer;z-index:3}
+/* page turns */
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+/* rooftop */
+header h1{position:relative}
+h1 span{display:inline-block;animation:drop .7s cubic-bezier(.3,1.6,.5,1) both;animation-delay:calc(var(--i)*55ms)}
+h1 em span{color:#ff5a1f}
+@keyframes drop{from{opacity:0;transform:translateY(-70px) rotate(-12deg)}}
+.sky{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.sky i{position:absolute;width:4px;height:4px;background:#fff;animation:twinkle 2.4s steps(3) infinite}
+.sky b{position:absolute;left:-140px;width:90px;height:18px;background:#fff;box-shadow:18px -14px 0 -2px #fff;opacity:0;animation:drift 38s linear infinite}
+.sky s{position:absolute;width:70px;height:3px;background:linear-gradient(90deg,transparent,#ffe9a8);transform:rotate(24deg);opacity:0;animation:shoot 7s ease-in infinite}
+[data-mode=day] .sky i,[data-mode=day] .sky s{display:none}
+[data-mode=day] .sky b{opacity:.9}
+@keyframes twinkle{50%{opacity:.15}}
+@keyframes drift{to{transform:translateX(calc(100vw + 280px))}}
+@keyframes shoot{0%,80%{opacity:0;translate:0 0}84%{opacity:1}96%,100%{opacity:0;translate:260px 116px}}
+header h1,header p,.roof{z-index:1}header p,.roof{position:relative}
+.orb{z-index:3;transition:transform .5s cubic-bezier(.3,1.8,.5,1)}.orb:hover{transform:rotate(18deg) scale(1.15)}
+/* floors slide in from their own side */
+.js .reveal{opacity:0;transition:opacity .6s,transform .8s cubic-bezier(.2,1.25,.4,1)}
+.js .room.reveal{transform:translateX(-60px)}
+.js .floor:nth-child(even) .room.reveal{transform:translateX(60px)}
+.js .info.reveal{transform:translateY(48px);transition-delay:.12s}
+.js .floor.in .reveal,.js .lobby.in .reveal{opacity:1;transform:none}
+.floor{overflow:hidden}
+li,.btn{transition:transform .2s cubic-bezier(.3,2,.5,1),box-shadow .2s}
+li:hover{transform:translateY(-4px) rotate(-3deg)}
+.btn:hover{transform:translate(-3px,-3px);box-shadow:5px 5px 0 var(--c)}
+.lever{animation:beckon 2.6s ease-in-out infinite}
+.room.run .lever{animation:none}
+@keyframes beckon{0%,70%,100%{translate:0}76%{translate:0 -7px}82%{translate:0}88%{translate:0 -3px}}
+/* lift car */
+.lift a{position:relative;z-index:1;transition:color .3s}
+.lift a.on{background:none}
+.car{position:absolute;left:8px;top:8px;width:34px;height:34px;background:#ffe14d;transition:transform .6s cubic-bezier(.6,-.3,.3,1.3)}
+/* machines: idle life */
+.machine g{transform-box:fill-box;transform-origin:center}
+.floor .room:not(.run) .ram{animation:hover 2.2s ease-in-out infinite}
+.floor .room:not(.run) .beam{opacity:.5;animation:peek 3s ease-in-out infinite}
+.floor .room:not(.run) .msg{animation:nudge 3s ease-in-out infinite;animation-delay:var(--d)}
+.floor .room:not(.run) .lid{animation:rattle 2.8s linear infinite}
+.floor .room:not(.run) .file{animation:wait 1.8s ease-in-out infinite;animation-delay:var(--d)}
+.arrow{animation:point 1s steps(2) infinite}
+@keyframes hover{50%{transform:translateY(12px)}}
+@keyframes peek{50%{transform:translateY(128px)}}
+@keyframes nudge{85%{transform:translateX(0)}90%{transform:translateX(8px)}}
+@keyframes rattle{0%,76%,100%{transform:rotate(0)}80%{transform:rotate(-5deg) translateY(-6px)}85%{transform:rotate(4deg)}90%{transform:rotate(-2deg)}}
+@keyframes wait{50%{transform:translateY(-6px)}}
+/* machines: the chores */
+.room.run .msg{animation:fly .9s cubic-bezier(.5,0,.3,1) both;animation-delay:var(--d)}
+@keyframes fly{45%{transform:translate(88px,-46px) rotate(-14deg) scale(.8)}80%{transform:translate(184px,4px) rotate(4deg)}to{transform:translate(176px,0)}}
+.room.run .ram{animation:slam 1.2s cubic-bezier(.6,0,.2,1) both}
+@keyframes slam{25%{transform:translateY(-10px)}48%{transform:translateY(100px)}58%{transform:translateY(78px)}70%{transform:translateY(96px)}to{transform:translateY(96px)}}
+.machine .stack{transform-origin:center bottom}
+.room.run .stack{animation:squash 1.2s cubic-bezier(.6,0,.2,1) both}
+@keyframes squash{0%,30%{transform:none}48%{transform:scale(1.18,.18)}60%{transform:scale(1.05,.3)}70%,to{transform:scale(1.1,.22)}}
+.room.run .chip{animation:stamp .5s .8s cubic-bezier(.3,2,.5,1) both}
+@keyframes stamp{from{opacity:0;transform:scale(3) rotate(-25deg)}to{opacity:1;transform:none}}
+.room.shake{animation:shake .45s .55s}
+@keyframes shake{20%{translate:-7px 3px}40%{translate:6px -3px}60%{translate:-4px 2px}80%{translate:2px 0}}
+.room.run .beam{animation:sweep 1.4s ease-in-out both}
+@keyframes sweep{0%{opacity:1;transform:translateY(0)}35%{opacity:1;transform:translateY(134px)}70%{opacity:1;transform:translateY(0)}to{opacity:0;transform:translateY(60px)}}
+.room.run .leak{animation:shred .8s cubic-bezier(.6,-.5,.7,1) both;animation-delay:calc(var(--d) + .45s)}
+@keyframes shred{40%{transform:translateX(-14px) rotate(-6deg);opacity:1}to{transform:translate(190px,70px) rotate(70deg) scale(.3);opacity:0}}
+.room.run .lid{animation:blow .9s .25s cubic-bezier(.2,.8,.3,1) both}
+@keyframes blow{0%{transform:none}35%{transform:translate(-20px,-70px) rotate(-40deg)}to{transform:translate(-96px,26px) rotate(-108deg)}}
+.room.run .machine .pop{animation:burst .8s cubic-bezier(.2,1.7,.4,1) both,bob 1.8s 1.4s ease-in-out infinite;animation-delay:calc(var(--d) + .4s),calc(var(--d) + 1.4s)}
+@keyframes burst{from{opacity:0;transform:scale(.2) rotate(-90deg)}to{opacity:1;transform:translateY(-84px)}}
+@keyframes bob{0%,100%{transform:translateY(-84px)}50%{transform:translateY(-96px) rotate(4deg)}}
+.room.run .file{animation:hop 1.5s cubic-bezier(.45,0,.55,1) infinite both;animation-delay:var(--d)}
+@keyframes hop{0%{transform:translate(0,0);opacity:0}12%{opacity:1}50%{transform:translate(-94px,-64px) rotate(-200deg)}88%{opacity:1}100%{transform:translate(-188px,22px) rotate(-360deg);opacity:0}}
+/* pixel confetti */
+.bit{position:absolute;width:9px;height:9px;pointer-events:none;background:var(--c);animation:bit .9s cubic-bezier(.2,.7,.4,1) forwards}
+@keyframes bit{to{transform:translate(var(--x),var(--y)) rotate(320deg);opacity:0}}
+/* lobby */
+.sleep{transform-box:fill-box;transform-origin:center bottom;animation:breathe 3.6s ease-in-out infinite}
+@keyframes breathe{50%{transform:scaleY(1.05)}}
+.zz{transform-box:fill-box;animation:rise 2.4s ease-in-out infinite;animation-delay:var(--d)}
+@keyframes rise{0%{opacity:0;transform:translate(-10px,16px) scale(.5)}45%{opacity:1}to{opacity:0;transform:translate(16px,-20px) scale(1.2)}}
+.poke.jolt svg{animation:jolt .5s}
+@keyframes jolt{25%{transform:translateY(-16px) rotate(-3deg)}55%{transform:translateY(0) rotate(2deg)}}
+
+.room{justify-content:center;gap:20px;padding:58px 22px 26px}
+.machine{flex:none}
+.lever{min-width:230px}
+.info{width:100%}
+.machine .frame{transition:transform .7s .7s cubic-bezier(.5,0,.3,1.3)}
+.run .frame{transform:translateX(38px)}
+#motion{top:34px}
+.floor .room.run .beam{opacity:0}
+@media (max-width:600px){.sky i{display:none}}
+@media (max-width:900px){.info{padding:28px 22px}h2{font-size:34px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="sky" aria-hidden="true"></div>
+  <button type="button" id="motion"></button>
+  <button class="orb" type="button" id="mode" aria-label="Switch between day and night">
+    <svg viewBox="0 0 40 40" shape-rendering="crispEdges">
+      <g class="moon"><path fill="#ffe9a8" d="M14 4h10v4h-4v4h-4v12h4v4h4v4h8v-4h4v4h-4v4h-4v4H14v-4h-4v-4H6V12h4V8h4z"/></g>
+      <g class="sun"><rect x="12" y="12" width="16" height="16" fill="#ffb703" /><rect x="18" y="2" width="4" height="6" fill="#ffb703" /><rect x="18" y="32" width="4" height="6" fill="#ffb703" /><rect x="2" y="18" width="6" height="4" fill="#ffb703" /><rect x="32" y="18" width="6" height="4" fill="#ffb703" /></g>
+    </svg>
+  </button>
+  <h1 aria-label="The Lazy Tower"><span style="--i:0">T</span><span style="--i:1">H</span><span style="--i:2">E</span><span style="--i:3">&nbsp;</span><span style="--i:4">L</span><span style="--i:5">A</span><span style="--i:6">Z</span><span style="--i:7">Y</span> <em><span style="--i:8">T</span><span style="--i:9">O</span><span style="--i:10">W</span><span style="--i:11">E</span><span style="--i:12">R</span></em></h1>
+  <p>I'm AK. I'm too lazy to do anything twice, so every floor here does one chore for me. Ride down and pull the levers.</p>
+  <div class="roof"><svg viewBox="0 0 1000 190" shape-rendering="crispEdges" aria-hidden="true">
+    <rect x="0" y="120" width="90" height="70" fill="var(--far)" /><rect x="100" y="70" width="60" height="120" fill="var(--far)" /><rect x="170" y="134" width="110" height="56" fill="var(--far)" /><rect x="690" y="98" width="80" height="92" fill="var(--far)" /><rect x="780" y="130" width="120" height="60" fill="var(--far)" /><rect x="910" y="56" width="90" height="134" fill="var(--far)" /><rect x="116" y="90" width="10" height="12" fill="var(--lamp)" /><rect x="134" y="116" width="10" height="12" fill="var(--lamp)" /><rect x="30" y="140" width="10" height="12" fill="var(--lamp)" /><rect x="710" y="120" width="10" height="12" fill="var(--lamp)" /><rect x="940" y="80" width="10" height="12" fill="var(--lamp)" /><rect x="962" y="130" width="10" height="12" fill="var(--lamp)" /><rect x="820" y="150" width="10" height="12" fill="var(--lamp)" />
+    <rect x="440" y="40" width="120" height="76" fill="#9a6a45" /><rect x="430" y="30" width="140" height="14" fill="#6f4530" /><rect x="450" y="116" width="12" height="46" fill="#6f4530" /><rect x="538" y="116" width="12" height="46" fill="#6f4530" /><text x="500" y="85" font-size="26" fill="#fff3d6" font-weight="bold" text-anchor="middle" >AK</text>
+    <rect x="330" y="90" width="6" height="72" fill="#9aa0b5" /><rect x="318" y="96" width="30" height="5" fill="#9aa0b5" /><rect x="322" y="112" width="22" height="5" fill="#9aa0b5" /><rect x="640" y="138" width="70" height="24" fill="#2e7d32" /><rect x="652" y="126" width="44" height="14" fill="#2e7d32" />
+    <rect x="0" y="162" width="1000" height="28" fill="var(--beam)" />
+  </svg></div>
+</header>
+<nav class="lift" aria-label="Floors"><span class="car"></span><a href="#carryover" data-floor="5" aria-label="Floor 5: CarryOver">5</a><a href="#tesamark" data-floor="4" aria-label="Floor 4: Tesamark">4</a><a href="#blinkme" data-floor="3" aria-label="Floor 3: BlinkMe">3</a><a href="#parcel" data-floor="2" aria-label="Floor 2: Parcel">2</a><a href="#cablehop" data-floor="1" aria-label="Floor 1: Cablehop">1</a><a href="#lobby" data-floor="0" aria-label="Lobby">L</a></nav>
+<main class="tower">
+<section class="floor" id="carryover" data-floor="5" style="--c:#ff3ea5">
+  <div class="room reveal">
+    <span class="plate">FLOOR 5</span>
+    <div class="machine"><svg viewBox="0 0 320 220" shape-rendering="crispEdges" aria-hidden="true"><rect x="14" y="34" width="116" height="140" fill="#14102a" /><rect x="20" y="40" width="104" height="128" fill="#fff8e7" /><rect x="20" y="40" width="104" height="16" fill="#ff3ea5" /><rect x="190" y="34" width="116" height="140" fill="#14102a" /><rect x="196" y="40" width="104" height="128" fill="#fff8e7" /><rect x="196" y="40" width="104" height="16" fill="#38e8ff" /><g class="msg" style="--d:0.0s"><rect x="26" y="66" width="78" height="14" fill="#4d7cff" /></g><g class="msg" style="--d:0.12s"><rect x="26" y="90" width="58" height="14" fill="#ff3ea5" /></g><g class="msg" style="--d:0.24s"><rect x="26" y="114" width="86" height="14" fill="#2f2a22" /></g><g class="msg" style="--d:0.36s"><rect x="26" y="138" width="66" height="14" fill="#4d7cff" /></g><g class="arrow"><path fill="#ffe14d" d="M139 99h24v-9h6v6h6v5h6v6h-6v5h-6v6h-6v-9h-24z"/></g></svg></div>
+    <button class="lever" type="button" aria-pressed="false">▶ Send the chat through</button>
+  </div>
+  <div class="info reveal">
+    <p class="nick">The chat portal</p>
+    <h2>CarryOver</h2>
+    <p>A browser extension that shows how full an AI chat is, then carries the conversation into a fresh chat or another AI. ChatGPT, Claude, Gemini, Grok, Kimi and Qwen. No account, no server.</p>
+    <ul><li>JavaScript</li><li>browser extension</li></ul>
+    <p class="links"><a class="btn" href="https://github.com/pantropic/carryover/releases/latest">Download</a><a class="btn ghost" href="https://github.com/pantropic/carryover">Source</a></p>
+  </div>
+</section>
+<section class="floor" id="tesamark" data-floor="4" style="--c:#6dff8a">
+  <div class="room reveal">
+    <span class="plate">FLOOR 4</span>
+    <div class="machine"><svg viewBox="0 0 320 220" shape-rendering="crispEdges" aria-hidden="true"><rect x="60" y="10" width="200" height="16" fill="#9aa0b5" /><g class="ram"><rect x="146" y="0" width="28" height="62" fill="#9aa0b5" /><rect x="84" y="58" width="152" height="30" fill="#6dff8a" /></g><g class="stack"><rect x="100" y="100" width="116" height="6" fill="#fff8e7" /><rect x="106" y="109" width="116" height="6" fill="#fff8e7" /><rect x="100" y="118" width="116" height="6" fill="#fff8e7" /><rect x="106" y="127" width="116" height="6" fill="#fff8e7" /><rect x="100" y="136" width="116" height="6" fill="#fff8e7" /><rect x="106" y="145" width="116" height="6" fill="#fff8e7" /><rect x="100" y="154" width="116" height="6" fill="#fff8e7" /><rect x="106" y="163" width="116" height="6" fill="#fff8e7" /><rect x="100" y="172" width="116" height="6" fill="#fff8e7" /><rect x="106" y="181" width="116" height="6" fill="#fff8e7" /></g><rect x="72" y="192" width="176" height="14" fill="#9aa0b5" /><g class="chip"><rect x="122" y="168" width="76" height="24" fill="#14102a" /><text x="160" y="185" font-size="14" fill="#6dff8a" font-weight="bold" text-anchor="middle" >42.7% ✓</text></g></svg></div>
+    <button class="lever" type="button" aria-pressed="false">▶ Pull the press</button>
+  </div>
+  <div class="info reveal">
+    <p class="nick">The paper squasher</p>
+    <h2>Tesamark</h2>
+    <p>Turns documents and images into lean Markdown for AI agents, then checks every number against the source. Desktop app and command line.</p>
+    <ul><li>Python</li><li>desktop + CLI</li></ul>
+    <p class="links"><a class="btn" href="https://github.com/pantropic/Tesamark/releases/latest">Download</a><a class="btn ghost" href="https://github.com/pantropic/Tesamark">Source</a></p>
+  </div>
+</section>
+<section class="floor" id="blinkme" data-floor="3" style="--c:#38e8ff">
+  <div class="room reveal">
+    <span class="plate">FLOOR 3</span>
+    <div class="machine"><svg viewBox="0 0 320 220" shape-rendering="crispEdges" aria-hidden="true"><g class="frame"><rect x="40" y="28" width="164" height="160" fill="#d9b179" /><rect x="50" y="38" width="144" height="140" fill="#38a8ff" /><rect x="152" y="54" width="24" height="24" fill="#ffe14d" /><rect x="62" y="164" width="120" height="14" fill="#14102a" /><rect x="73" y="150" width="98" height="14" fill="#14102a" /><rect x="84" y="136" width="76" height="14" fill="#14102a" /><rect x="95" y="122" width="54" height="14" fill="#14102a" /><rect x="106" y="108" width="32" height="14" fill="#14102a" /></g><g class="leak" style="--d:0.0s"><rect x="176" y="56" width="112" height="26" fill="#14102a" /><text x="232" y="74" font-size="13" fill="#fff" font-weight="bold" text-anchor="middle" >GPS 12.97</text></g><g class="leak" style="--d:0.15s"><rect x="176" y="94" width="112" height="26" fill="#14102a" /><text x="232" y="112" font-size="13" fill="#fff" font-weight="bold" text-anchor="middle" >14 MAR</text></g><g class="leak" style="--d:0.3s"><rect x="176" y="132" width="112" height="26" fill="#14102a" /><text x="232" y="150" font-size="13" fill="#fff" font-weight="bold" text-anchor="middle" >CAMERA</text></g><g class="beam"><rect x="30" y="36" width="184" height="7" fill="#ff5a1f" /></g></svg></div>
+    <button class="lever" type="button" aria-pressed="false">▶ Erase the secrets</button>
+  </div>
+  <div class="info reveal">
+    <p class="nick">The secret eraser</p>
+    <h2>BlinkMe</h2>
+    <p>Strips location, camera and date from your photos, on your own machine. It also has experimental face cloaking, which may reduce some matches but cannot guarantee you won't be recognised.</p>
+    <ul><li>Python</li><li>desktop</li><li>local</li></ul>
+    <p class="links"><a class="btn" href="https://github.com/pantropic/BlinkMe/releases/latest">Download</a><a class="btn ghost" href="https://github.com/pantropic/BlinkMe">Source</a></p>
+  </div>
+</section>
+<section class="floor" id="parcel" data-floor="2" style="--c:#ffe14d">
+  <div class="room reveal">
+    <span class="plate">FLOOR 2</span>
+    <div class="machine"><svg viewBox="0 0 320 220" shape-rendering="crispEdges" aria-hidden="true"><g class="pop" style="--d:0.0s"><rect x="62" y="116" width="56" height="38" fill="#ff5a1f" /><text x="90" y="140" font-size="14" fill="#14102a" font-weight="bold" text-anchor="middle" >APK</text></g><g class="pop" style="--d:0.12s"><rect x="132" y="116" width="56" height="38" fill="#38e8ff" /><text x="160" y="140" font-size="14" fill="#14102a" font-weight="bold" text-anchor="middle" >XAPK</text></g><g class="pop" style="--d:0.24s"><rect x="202" y="116" width="56" height="38" fill="#ff3ea5" /><text x="230" y="140" font-size="14" fill="#14102a" font-weight="bold" text-anchor="middle" >APKS</text></g><rect x="70" y="130" width="180" height="76" fill="#c99a5b" /><rect x="144" y="130" width="32" height="76" fill="#e3bd83" /><g class="lid"><rect x="58" y="112" width="204" height="20" fill="#e3bd83" /><rect x="144" y="112" width="32" height="20" fill="#c99a5b" /></g></svg></div>
+    <button class="lever" type="button" aria-pressed="false">▶ Crack it open</button>
+  </div>
+  <div class="info reveal">
+    <p class="nick">The mystery crate</p>
+    <h2>Parcel</h2>
+    <p>An offline Android app for inspecting, extracting, sharing and installing APK, XAPK, APKS and APKM packages.</p>
+    <ul><li>TypeScript</li><li>Kotlin</li><li>Android</li></ul>
+    <p class="links"><a class="btn" href="https://github.com/pantropic/App-to-Apk/releases/latest">Download</a><a class="btn ghost" href="https://github.com/pantropic/App-to-Apk">Source</a></p>
+  </div>
+</section>
+<section class="floor" id="cablehop" data-floor="1" style="--c:#ff8a3d">
+  <div class="room reveal">
+    <span class="plate">FLOOR 1</span>
+    <div class="machine"><svg viewBox="0 0 320 220" shape-rendering="crispEdges" aria-hidden="true"><rect x="20" y="84" width="104" height="74" fill="#d4d0c8" /><rect x="28" y="92" width="88" height="56" fill="#0e2a24" /><rect x="8" y="160" width="128" height="12" fill="#d4d0c8" /><rect x="238" y="60" width="56" height="116" fill="#14102a" /><rect x="245" y="72" width="42" height="88" fill="#38e8ff" /><path d="M72 172v28h194v-24" fill="none" stroke="#14102a" stroke-width="8"/><g class="file" style="--d:0.0s"><rect x="250" y="84" width="26" height="20" fill="#ff8a3d" /></g><g class="file" style="--d:0.25s"><rect x="250" y="110" width="26" height="20" fill="#ffe14d" /></g><g class="file" style="--d:0.5s"><rect x="250" y="136" width="26" height="20" fill="#ff3ea5" /></g></svg></div>
+    <button class="lever" type="button" aria-pressed="false">▶ Move the files</button>
+  </div>
+  <div class="info reveal">
+    <p class="nick">The old cable</p>
+    <h2>Cablehop</h2>
+    <p>Browse an Android phone from a Mac and drag files both ways, over USB or Wi-Fi. Nothing to install on the phone.</p>
+    <ul><li>Swift</li><li>macOS</li></ul>
+    <p class="links"><a class="btn" href="https://github.com/pantropic/Cablehop/releases/latest">Download</a><a class="btn ghost" href="https://github.com/pantropic/Cablehop">Source</a><a class="btn ghost" href="https://pantropic.github.io/Cablehop/">Website</a></p>
+  </div>
+</section>
+<section class="lobby" id="lobby" data-floor="0">
+  <div>
+    <p id="say" aria-live="polite">The night guard is asleep.</p>
+    <button class="poke" type="button" id="poke" aria-label="Poke the sleeping coder"><svg viewBox="0 0 300 126" shape-rendering="crispEdges"><g class="sleep"><rect x="40" y="70" width="220" height="54" fill="#ff5a1f" /><rect x="62" y="54" width="176" height="18" fill="#ff5a1f" /><rect x="88" y="32" width="60" height="50" fill="#e0a878" /><rect x="80" y="18" width="76" height="22" fill="#2f2a22" /><rect x="80" y="40" width="14" height="24" fill="#2f2a22" /><rect x="100" y="56" width="14" height="5" fill="#14102a" /><rect x="126" y="56" width="14" height="5" fill="#14102a" /><rect x="128" y="82" width="108" height="36" fill="#4d7cff" /></g><g class="zz" style="--d:0.0s"><text x="176" y="40" font-size="20" fill="#ffe14d" font-weight="bold" text-anchor="middle" >z</text></g><g class="zz" style="--d:0.5s"><text x="204" y="24" font-size="28" fill="#ffe14d" font-weight="bold" text-anchor="middle" >z</text></g><g class="zz" style="--d:1.0s"><text x="240" y="14" font-size="34" fill="#ffe14d" font-weight="bold" text-anchor="middle" >z</text></g></svg></button>
+  </div>
+  <div>
+    <h2>Lobby</h2>
+    <p>Got a boring chore? Leave it at the front desk.</p>
+    <p><a href="mailto:akkshay68@proton.me">akkshay68@proton.me</a></p>
+    <p><a href="https://github.com/pantropic">github.com/pantropic</a></p>
+  </div>
+</section>
+</main>
+<footer>Built by AK (pantropic). Took the stairs zero times.</footer>
+<script>
+const root=document.documentElement,moving=()=>root.dataset.motion==="on",save=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+const mb=document.getElementById("motion"),label=()=>{mb.textContent="MOTION: "+root.dataset.motion.toUpperCase();mb.setAttribute("aria-pressed",moving())};
+mb.onclick=()=>{root.dataset.motion=moving()?"off":"on";save("motion",root.dataset.motion);label()};label();
+document.getElementById("mode").onclick=e=>{
+  const next=root.dataset.mode==="day"?"night":"day",apply=()=>{root.dataset.mode=next;save("mode",next)};
+  if(!moving()||!document.startViewTransition)return apply();
+  const b=e.currentTarget.getBoundingClientRect(),x=b.x+b.width/2,y=b.y+b.height/2,far=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+  document.startViewTransition(apply).ready.then(()=>root.animate({clipPath:[`circle(0 at ${x}px ${y}px)`,`circle(${far}px at ${x}px ${y}px)`]},{duration:800,easing:"cubic-bezier(.6,0,.2,1)",pseudoElement:"::view-transition-new(root)"}));
+};
+const sky=document.querySelector(".sky");
+for(let i=0;i<46;i++){const s=document.createElement("i");s.style.cssText=`left:${i%2?(i*7.3)%18:81+(i*7.3)%18}%;top:${(i*23.3)%72}%;animation-delay:${-(i%9)*.3}s`;sky.append(s)}
+for(const [top,d] of [[12,0],[34,-21],[58,-9]]){const c=document.createElement("b");c.style.cssText=`top:${top}%;animation-delay:${d}s`;sky.append(c)}
+sky.append(Object.assign(document.createElement("s"),{style:"left:12%;top:8%"}));
+const roof=document.querySelector(".roof");
+addEventListener("scroll",()=>{roof.style.translate=moving()&&scrollY<600?`0 ${scrollY*.18}px`:""},{passive:true});
+function confetti(room,lever){
+  if(!moving())return;
+  const a=room.getBoundingClientRect(),b=lever.getBoundingClientRect();
+  for(let i=0;i<18;i++){const s=document.createElement("span"),ang=-Math.PI*(.1+.8*i/17),d=60+(i%4)*26;
+    s.className="bit";s.style.cssText=`left:${b.x-a.x+b.width/2}px;top:${b.y-a.y}px;--x:${Math.cos(ang)*d*1.6}px;--y:${Math.sin(ang)*d}px`;
+    if(i%3===0)s.style.background="#fff";room.append(s);s.onanimationend=()=>s.remove()}
+}
+function setRun(room,on){
+  const b=room.querySelector(".lever");room.classList.toggle("run",on);b.setAttribute("aria-pressed",on);
+  room.classList.toggle("shake",on&&!!room.querySelector(".ram"));b.textContent=on?"↺ Reset":b.dataset.verb;
+}
+for(const b of document.querySelectorAll(".lever")){b.dataset.verb=b.textContent;b.onclick=()=>{const room=b.closest(".room"),on=!room.classList.contains("run");room.dataset.touched=1;setRun(room,on);if(on)confetti(room,b)}}
+const lift=[...document.querySelectorAll(".lift a")],car=document.querySelector(".car");
+const here=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting)lift.forEach((a,i)=>{const on=a.dataset.floor===e.target.dataset.floor;a.classList.toggle("on",on);if(on)car.style.transform=`translateY(${i*40}px)`})},{rootMargin:"-45% 0px -45% 0px"});
+const seen=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add("in");seen.unobserve(e.target)}},{threshold:.12});
+/* each machine runs itself once when you arrive, unless you got to the lever first */
+const demo=new IntersectionObserver(es=>{for(const e of es)if(e.intersectionRatio>=.7){demo.unobserve(e.target);if(moving())setTimeout(()=>{if(!e.target.dataset.touched)setRun(e.target,true)},1100)}},{threshold:.75});
+document.querySelectorAll("section[data-floor]").forEach(s=>{here.observe(s);seen.observe(s)});
+document.querySelectorAll(".floor .room").forEach(r=>demo.observe(r));
+document.querySelector(".lobby").firstElementChild.classList.add("reveal");
+const lines=["Five more minutes…","The script is doing it.","I automated waking up. It failed.","Fine. Email me the chore."];let k=0,typing;
+const poke=document.getElementById("poke"),say=document.getElementById("say");
+poke.onclick=()=>{const line=lines[k++%lines.length];clearInterval(typing);poke.classList.remove("jolt");void poke.offsetWidth;poke.classList.add("jolt");
+  if(!moving()){say.textContent=line;return}let i=0;say.textContent="";typing=setInterval(()=>{say.textContent=line.slice(0,++i);if(i>=line.length)clearInterval(typing)},32)};
+</script>
+</body>
+</html>
