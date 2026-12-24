@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AK (pantropic) — the lazy tower of small tools</title>
-<meta name="description" content="AK (pantropic) builds small tools: CarryOver for AI chats, Tesamark for documents, BlinkMe for experimental face cloaking, Parcel for Android packages and Cablehop for file transfer.">
+<meta name="description" content="AK (pantropic) builds small tools: CarryOver for AI chats, Remind Me! for Android reminders, Tesamark for documents, BlinkMe for experimental face cloaking, Parcel for Android packages and Cablehop for file transfer.">
 <link rel="canonical" href="https://pantropic.github.io/">
 <meta name="google-site-verification" content="SXlFUSAMqZIiautzqCCKpwTDoj8PRJMkqqI-YijsY34">
 <meta property="og:type" content="website">
 <meta property="og:title" content="AK (pantropic) — the lazy tower of small tools">
-<meta property="og:description" content="AK (pantropic) builds small tools: CarryOver for AI chats, Tesamark for documents, BlinkMe for experimental face cloaking, Parcel for Android packages and Cablehop for file transfer.">
+<meta property="og:description" content="AK (pantropic) builds small tools: CarryOver for AI chats, Remind Me! for Android reminders, Tesamark for documents, BlinkMe for experimental face cloaking, Parcel for Android packages and Cablehop for file transfer.">
 <meta property="og:url" content="https://pantropic.github.io/">
 <meta property="og:image" content="https://pantropic.github.io/avatar.png">
 <meta name="twitter:card" content="summary">
@@ -176,6 +176,12 @@ li:hover{transform:translateY(-4px) rotate(-3deg)}
 .note{font-size:13px;opacity:.75}
 .soon{border:2px dashed var(--c);padding:10px 12px;font-size:14px}
 .soon b{display:inline-block;background:var(--c);color:#14102a;padding:1px 7px;margin-right:6px}
+.shackle{transform:translateY(-12px)}
+.run .shackle{transform:none;transition:transform .25s .6s}
+.ring{opacity:0}.run .ring{opacity:1;transition:opacity .2s}
+.clock{transform-origin:130px 132px}
+[data-motion=on] .run .clock{animation:ringing .18s linear 9}
+@keyframes ringing{25%{transform:rotate(-7deg)}75%{transform:rotate(7deg)}}
 .cloak,.lost{opacity:0}
 .run .cloak{opacity:.85;transition:opacity .2s calc(var(--d) + .3s)}
 .run .lock{opacity:0;transition:opacity .2s 1.2s}
@@ -202,11 +208,11 @@ li:hover{transform:translateY(-4px) rotate(-3deg)}
     <rect x="0" y="162" width="1000" height="28" fill="var(--beam)" />
   </svg></div>
 </header>
-<nav class="lift" aria-label="Floors"><span class="car"></span><a href="#carryover" data-floor="5" aria-label="Floor 5: CarryOver">5</a><a href="#tesamark" data-floor="4" aria-label="Floor 4: Tesamark">4</a><a href="#blinkme" data-floor="3" aria-label="Floor 3: BlinkMe">3</a><a href="#parcel" data-floor="2" aria-label="Floor 2: Parcel">2</a><a href="#cablehop" data-floor="1" aria-label="Floor 1: Cablehop">1</a><a href="#lobby" data-floor="0" aria-label="Lobby">L</a></nav>
+<nav class="lift" aria-label="Floors"><span class="car"></span><a href="#carryover" data-floor="6" aria-label="Floor 6: CarryOver">6</a><a href="#remindme" data-floor="5" aria-label="Floor 5: Remind Me!">5</a><a href="#tesamark" data-floor="4" aria-label="Floor 4: Tesamark">4</a><a href="#blinkme" data-floor="3" aria-label="Floor 3: BlinkMe">3</a><a href="#parcel" data-floor="2" aria-label="Floor 2: Parcel">2</a><a href="#cablehop" data-floor="1" aria-label="Floor 1: Cablehop">1</a><a href="#lobby" data-floor="0" aria-label="Lobby">L</a></nav>
 <main class="tower">
-<section class="floor" id="carryover" data-floor="5" style="--c:#ff3ea5">
+<section class="floor" id="carryover" data-floor="6" style="--c:#ff3ea5">
   <div class="room reveal">
-    <span class="plate">FLOOR 5</span>
+    <span class="plate">FLOOR 6</span>
     <div class="machine"><svg viewBox="0 0 320 220" shape-rendering="crispEdges" aria-hidden="true"><rect x="14" y="34" width="116" height="140" fill="#14102a" /><rect x="20" y="40" width="104" height="128" fill="#fff8e7" /><rect x="20" y="40" width="104" height="16" fill="#ff3ea5" /><rect x="190" y="34" width="116" height="140" fill="#14102a" /><rect x="196" y="40" width="104" height="128" fill="#fff8e7" /><rect x="196" y="40" width="104" height="16" fill="#38e8ff" /><g class="msg" style="--d:0.0s"><rect x="26" y="66" width="78" height="14" fill="#4d7cff" /></g><g class="msg" style="--d:0.12s"><rect x="26" y="90" width="58" height="14" fill="#ff3ea5" /></g><g class="msg" style="--d:0.24s"><rect x="26" y="114" width="86" height="14" fill="#2f2a22" /></g><g class="msg" style="--d:0.36s"><rect x="26" y="138" width="66" height="14" fill="#4d7cff" /></g><g class="arrow"><path fill="#ffe14d" d="M139 99h24v-9h6v6h6v5h6v6h-6v5h-6v6h-6v-9h-24z"/></g></svg></div>
     <button class="lever" type="button" aria-pressed="false">▶ Send the chat through</button>
   </div>
@@ -216,6 +222,20 @@ li:hover{transform:translateY(-4px) rotate(-3deg)}
     <p>A browser extension that shows how full an AI chat is, then carries the conversation into a fresh chat or another AI. ChatGPT, Claude, Gemini, Grok, Kimi and Qwen. No account, no server.</p>
     <ul><li>JavaScript</li><li>browser extension</li></ul>
     <p class="links"><a class="btn" href="https://github.com/pantropic/carryover/releases/latest">Download</a><a class="btn ghost" href="https://github.com/pantropic/carryover">Source</a></p>
+  </div>
+</section>
+<section class="floor" id="remindme" data-floor="5" style="--c:#b794ff">
+  <div class="room reveal">
+    <span class="plate">FLOOR 5</span>
+    <div class="machine"><svg viewBox="0 0 320 220" shape-rendering="crispEdges" aria-hidden="true"><g class="clock"><rect x="70" y="62" width="34" height="22" fill="#b794ff" /><rect x="156" y="62" width="34" height="22" fill="#b794ff" /><rect x="78" y="80" width="104" height="104" fill="#14102a" /><rect x="86" y="88" width="88" height="88" fill="#fff8e7" /><rect x="126" y="100" width="8" height="36" fill="#14102a" /><rect x="126" y="128" width="30" height="8" fill="#14102a" /><rect x="86" y="184" width="14" height="18" fill="#14102a" /><rect x="160" y="184" width="14" height="18" fill="#14102a" /></g><rect x="206" y="96" width="76" height="96" fill="#fff8e7" /><rect x="216" y="108" width="52" height="6" fill="#2f2a22" /><rect x="216" y="122" width="40" height="6" fill="#2f2a22" /><rect x="216" y="136" width="56" height="6" fill="#2f2a22" /><g class="shackle"><rect x="228" y="142" width="8" height="20" fill="#ffe14d" /><rect x="228" y="142" width="32" height="8" fill="#ffe14d" /><rect x="252" y="142" width="8" height="20" fill="#ffe14d" /></g><rect x="220" y="162" width="48" height="24" fill="#ffe14d" /><g class="ring"><text x="52" y="52" font-size="18" fill="#ffe14d" font-weight="bold" text-anchor="middle" >RING!</text><text x="208" y="52" font-size="18" fill="#ffe14d" font-weight="bold" text-anchor="middle" >RING!</text></g></svg></div>
+    <button class="lever" type="button" aria-pressed="false">▶ Ring the alarm</button>
+  </div>
+  <div class="info reveal">
+    <p class="nick">The loud reminder</p>
+    <h2>Remind Me!</h2>
+    <p>Reminders that ring like alarms, even ones set for a date far ahead, and notes you can lock, in one Android app. Rebuilt from RemindMe by VishnuSanal.</p>
+    <ul><li>Kotlin</li><li>Jetpack Compose</li><li>Android</li></ul>
+    <p class="links"><a class="btn" href="https://github.com/pantropic/RemindMe/releases/latest">Download</a><a class="btn ghost" href="https://github.com/pantropic/RemindMe">Source</a></p>
   </div>
 </section>
 <section class="floor" id="tesamark" data-floor="4" style="--c:#6dff8a">
