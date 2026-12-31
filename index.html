@@ -383,7 +383,7 @@ document.getElementById("mode").onclick=e=>{
   document.startViewTransition(apply).ready.then(()=>root.animate({clipPath:[`circle(0 at ${x}px ${y}px)`,`circle(${far}px at ${x}px ${y}px)`]},{duration:800,easing:"cubic-bezier(.6,0,.2,1)",pseudoElement:"::view-transition-new(root)"}));
 };
 const sky=document.querySelector(".sky");
-for(let i=0;i<110;i++){const s=document.createElement("i");const r=n=>{const v=Math.sin(i*n)*43758.5453;return v-Math.floor(v)};s.style.cssText=`left:${r(12.9898)*99}%;top:${r(78.233)*78}%;animation-delay:${-(i%9)*.3}s`;sky.append(s)}
+for(let i=0;i<240;i++){const s=document.createElement("i");const r=n=>{const v=Math.sin(i*n)*43758.5453;return v-Math.floor(v)};s.style.cssText=`left:${r(12.9898)*99}%;top:${r(78.233)*78}%;animation-delay:${-(i%9)*.3}s`;sky.append(s)}
 for(const [top,d] of [[12,0],[34,-21],[58,-9]]){const c=document.createElement("b");c.style.cssText=`top:${top}%;animation-delay:${d}s`;sky.append(c)}
 sky.append(Object.assign(document.createElement("s"),{style:"left:12%;top:8%"}));
 const roof=document.querySelector(".roof");
