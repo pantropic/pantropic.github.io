@@ -166,7 +166,6 @@ li:hover{transform:translateY(-4px) rotate(-3deg)}
 .run .frame{transform:translateX(38px)}
 #motion{top:34px}
 .floor .room.run .beam{opacity:0}
-@media (max-width:600px){.sky i{display:none}}
 @media (max-width:900px){.info{padding:28px 22px}h2{font-size:34px}}
 
 #motion{position:relative;display:block;top:auto;left:auto;margin:0 auto 26px;z-index:3;min-height:58px;padding:0 24px;font:800 17px ui-monospace,Consolas,monospace;background:#ffe14d;color:#14102a;border:4px solid #14102a;outline:2px solid #ffe14d;box-shadow:0 8px 24px #0009;cursor:pointer}
@@ -384,7 +383,7 @@ document.getElementById("mode").onclick=e=>{
   document.startViewTransition(apply).ready.then(()=>root.animate({clipPath:[`circle(0 at ${x}px ${y}px)`,`circle(${far}px at ${x}px ${y}px)`]},{duration:800,easing:"cubic-bezier(.6,0,.2,1)",pseudoElement:"::view-transition-new(root)"}));
 };
 const sky=document.querySelector(".sky");
-for(let i=0;i<46;i++){const s=document.createElement("i");s.style.cssText=`left:${i%2?(i*7.3)%18:81+(i*7.3)%18}%;top:${(i*23.3)%72}%;animation-delay:${-(i%9)*.3}s`;sky.append(s)}
+for(let i=0;i<110;i++){const s=document.createElement("i");const r=n=>{const v=Math.sin(i*n)*43758.5453;return v-Math.floor(v)};s.style.cssText=`left:${r(12.9898)*99}%;top:${r(78.233)*78}%;animation-delay:${-(i%9)*.3}s`;sky.append(s)}
 for(const [top,d] of [[12,0],[34,-21],[58,-9]]){const c=document.createElement("b");c.style.cssText=`top:${top}%;animation-delay:${d}s`;sky.append(c)}
 sky.append(Object.assign(document.createElement("s"),{style:"left:12%;top:8%"}));
 const roof=document.querySelector(".roof");
